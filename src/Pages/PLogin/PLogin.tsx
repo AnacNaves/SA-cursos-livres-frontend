@@ -1,6 +1,5 @@
 import Cabecalho from "../../components/Cabecalho/cabecalho";
 import LoginForm from "../../components/LoginForm/loginForm";
-import Rodape from "../../components/Rodape/rodape";
 
 
 function PLogin() {
@@ -8,7 +7,6 @@ function PLogin() {
         <>
             <Cabecalho/>
             <LoginForm/>
-            <Rodape/>
         </>
     );
 }

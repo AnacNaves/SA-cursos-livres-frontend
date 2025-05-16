@@ -2,15 +2,13 @@
  * Interface para representar os dados do aluno recebidos da API
  */
 interface AlunoDTO {
-    idAluno?: number;       // ID do aluno (? indica um parâmetro opcional)
-    ra?: string;            // RA do aluno
-    statusAluno?: boolean;  // Status do aluno no sistema
-    nome?: string;          // Nome do aluno
-    sobrenome?: string;     // Sobrenome do aluno
-    dataNascimento?: Date;  // Data de nascimento do aluno
-    endereco?: string;      // Endereço do aluno
-    email?: string;         // E-mail do aluno
-    celular?: string;       // Celular do aluno
+    idAluno?: number;          // ID do aluno (opcional)
+    nome?: string;             // Nome do aluno
+    sobrenome?: string;        // Sobrenome do aluno
+    cpf?: string;              // CPF do aluno
+    dataNascimento?: string;   // Data de nascimento do aluno (como string ISO ou data formatada)
+    email?: string;            // E-mail do aluno
+    telefone?: string;         // Telefone do aluno
 }
 
 export default AlunoDTO;

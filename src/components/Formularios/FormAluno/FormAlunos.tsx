@@ -1,94 +1,102 @@
 import { useState } from "react";
-import estilo from "./FormAluno.module.css"
+import estilo from "./FormAluno.module.css";
 
 function FormAlunos() {
-
-    const [formDate, setFormDate] = useState({
+    const [formData, setFormData] = useState({
         nome: '',
         sobrenome: '',
+        cpf: '',
         dataNascimento: '',
-        endereco: '',
         email: '',
-        celular: ''
+        telefone: ''
     });
 
-
-    //monitora uma alteração no formulario
-    // função para atualizar o state
-    const handleChange = (nome: string, valor: string | string[]) => {
-        setFormDate({...formDate, [nome]: valor });
+    const handleChange = (nome: string, valor: string) => {
+        setFormData({ ...formData, [nome]: valor });
     };
 
-    return ( 
+    return (
         <section className={estilo.formSection}>
             <h3>Cadastro de Alunos</h3>
-            <form className={estilo.formLogin} action="" onSubmit={() => alert(JSON.stringify(formDate))}> {/*  // ao cliar no input submit ou botao, 
-                                                                                                                     // esse onSubmit irá ser acionado */}
-                <label htmlFor="">
+            <form
+                className={estilo.formLogin}
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    alert(JSON.stringify(formData));
+                }}
+            >
+                <label>
                     Nome
-                    <input 
-                        type="text"                                                     //tipo do input
-                        name="nome"                                                     //nome do input
-                        id="nome-alno"                                                  // id do input
-                        required                                                        // quando é OBRIGATORIO
-                        minLength={3}                                                   //minimo de caracteres
+                    <input
+                        type="text"
+                        name="nome"
+                        id="nome-aluno"
+                        required
+                        minLength={3}
                         onChange={(e) => handleChange("nome", e.target.value)}
                     />
                 </label>
-                <label htmlFor="">
+                <label>
                     Sobrenome
-                    <input 
-                        type="text" 
-                        name="sobrenome" 
-                        id="sobrenome-alno"
+                    <input
+                        type="text"
+                        name="sobrenome"
+                        id="sobrenome-aluno"
                         required
-                        minLength={3} 
+                        minLength={3}
                         onChange={(e) => handleChange("sobrenome", e.target.value)}
                     />
                 </label>
-                <label htmlFor="">
+                <label>
+                    CPF
+                    <input
+                        type="text"
+                        name="cpf"
+                        id="cpf-aluno"
+                        required
+                        pattern="\d{11}"
+                        title="Informe um CPF com 11 dígitos numéricos"
+                        onChange={(e) => handleChange("cpf", e.target.value)}
+                    />
+                </label>
+                <label>
                     Data de Nascimento
-                    <input 
-                        type="date" 
-                        name="dataNascimento" 
+                    <input
+                        type="date"
+                        name="dataNascimento"
                         id="dt-nascimento"
+                        required
                         onChange={(e) => handleChange("dataNascimento", e.target.value)}
                     />
                 </label>
-                <label htmlFor="">
-                    Endereço
-                    <input 
-                        type="text" 
-                        name="endereco" 
-                        id="endereço-aluno"
-                        minLength={6}
-                        onChange={(e) => handleChange("endereco", e.target.value)}
-                    />
-                </label>
-                <label htmlFor="">
+                <label>
                     E-mail
-                    <input 
-                        type="email" 
-                        name="email" 
+                    <input
+                        type="email"
+                        name="email"
                         id="email-aluno"
-                        minLength={11}
+                        required
                         onChange={(e) => handleChange("email", e.target.value)}
                     />
                 </label>
-                <label htmlFor="">
-                    Celular
-                    <input 
-                        type="number" 
-                        name="celular" 
+                <label>
+                    Telefone
+                    <input
+                        type="tel"
+                        name="telefone"
                         id="telefone-aluno"
-                        minLength={10}
-                        maxLength={13}
-                        onChange={(e) => handleChange("celular", e.target.value)}
+                        required
+                        pattern="\d{10,13}"
+                        title="Informe um telefone com 10 a 13 dígitos numéricos"
+                        onChange={(e) => handleChange("telefone", e.target.value)}
                     />
                 </label>
 
-                <input className={estilo.inputButton} type="submit" value="CADASTRAR ALUNO" />    {/*submit significa "enviar", ou seja, irá usar ele para enviar os dados a API */}
-
+                <input
+                    className={estilo.inputButton}
+                    type="submit"
+                    value="CADASTRAR ALUNO"
+                />
             </form>
         </section>
     );
