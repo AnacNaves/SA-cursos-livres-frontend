@@ -3,12 +3,15 @@
  */
 interface AlunoDTO {
     idAluno?: number;          // ID do aluno (opcional)
-    nome?: string;             // Nome do aluno
-    sobrenome?: string;        // Sobrenome do aluno
-    cpf?: string;              // CPF do aluno
-    dataNascimento?: string;   // Data de nascimento do aluno (como string ISO ou data formatada)
-    email?: string;            // E-mail do aluno
-    telefone?: string;         // Telefone do aluno
+    nomeAluno?: string;             // Nome do aluno
+    sobrenomeAluno?: string;        // Sobrenome do aluno
+    dataNascimento?: Date;   // Data de nascimento do aluno (como string ISO ou data formatada)
+    cpfAluno?: string;              // CPF do aluno
+    emailAluno?: string;            // E-mail do aluno
+    celularAluno?: string;         // Telefone do aluno
 }
 
 export default AlunoDTO;
+
+
+

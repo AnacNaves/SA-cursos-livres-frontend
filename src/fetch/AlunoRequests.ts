@@ -10,15 +10,15 @@ class AlunoRequests {
     private serverURL: string;          // Variável para o endereço do servidor
     private routeListaAlunos: string;   // Variável para a rota de listagem de alunos
     private routeCadastraAluno: string; // Variável para a rota de cadastro de aluno
-    private routeAtualizaAluno: string; // Variável para a rota de atualiação de aluno
-    private routeRemoveAluno: string;   // Variável para a rota de remoção do aluno
+    //private routeAtualizaAluno: string; // Variável para a rota de atualiação de aluno
+    //private routeRemoveAluno: string;   // Variável para a rota de remoção do aluno
 
     constructor() {
         this.serverURL = SERVER_CFG.SERVER_URL;
         this.routeListaAlunos = '/lista/alunos';
         this.routeCadastraAluno = '/novo/aluno';
-        this.routeAtualizaAluno = '/atualiza/aluno';
-        this.routeRemoveAluno = '/remove/aluno';
+       // this.routeAtualizaAluno = '/atualiza/aluno';
+       // this.routeRemoveAluno = '/remove/aluno';
     }
 
     /**
@@ -29,9 +29,13 @@ class AlunoRequests {
         try {
             const respostaAPI = await fetch(`${this.serverURL}${this.routeListaAlunos}`);
 
+            console.log(respostaAPI);
+
             if (respostaAPI.ok) {
                 const listaDeAlunos: AlunoDTO[] = await respostaAPI.json();
+                
                 return listaDeAlunos;
+                
             }
             
             return null;

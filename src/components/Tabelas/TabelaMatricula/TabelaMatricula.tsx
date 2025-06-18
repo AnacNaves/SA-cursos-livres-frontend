@@ -5,34 +5,36 @@ import { Column } from 'primereact/column';
 import { Button } from 'primereact/button';
 import FormMatricula from '../../Formularios/FromMatricula/FormMatricula'; // ajuste caminho se precisar
 import estilo from './tabelaMatricula.module.css';
+import MatriculaDTO from '../../../interfaces/MatriculaInterface';
 
 function TabelaMatricula() {
-    const [matriculas, setMatriculas] = useState([]);
+    const [matriculas, setMatriculas] = useState<MatriculaDTO[]>([]);
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
     const paginatorLeft = <Button type="button" icon="pi pi-refresh" text />;
     const paginatorRight = <Button type="button" icon="pi pi-download" text />;
 
-    useEffect(() => {
-        const fetchMatriculas = async () => {
-            try {
-                const lista = await MatriculaRequests.listarMatriculas();
-                if (lista && Array.isArray(lista)) {
-                    lista.forEach((e: any) => {
-                        if (e.dataMatricula) {
-                            e.dataMatricula = new Date(e.dataMatricula).toLocaleDateString('pt-BR');
-                        }
-                    });
-                    setMatriculas(matriculas);
-                } else {
-                    setMatriculas([]);
+        useEffect(() => {
+            const fetchMatriculas = async () => {
+                try {
+                    const matricula = await MatriculaRequests.listarMatriculas();
+    
+                    if (matricula && Array.isArray(matricula)) {
+                        matricula.forEach((e: any) => {
+                            if (e.dataMatricula) {
+                                e.dataMatricula = new Date(e.dataMatricula).toLocaleDateString('pt-BR');
+                            }
+                        });
+                        setMatriculas(matricula);
+                    } else {
+                        setMatriculas([]);
+                    }
+                } catch (error) {
+                    console.error(`Erro ao chamar a API: ${error}`);
                 }
-            } catch (error) {
-                console.error(`Erro ao buscar matrículas: ${error}`);
-            }
-        };
-        fetchMatriculas();
-    }, []);
+            };
+            fetchMatriculas();
+        }, [matriculas]);
 
     return (
         <div className={estilo.card}>
@@ -52,7 +54,6 @@ function TabelaMatricula() {
                 <Column field="idAluno" header="ID Aluno" style={{ width: '20%' }} />
                 <Column field="idCurso" header="ID Curso" style={{ width: '20%' }} />
                 <Column field="dataMatricula" header="Data Matrícula" style={{ width: '25%' }} />
-                <Column field="status" header="Status" style={{ width: '20%' }} />
             </DataTable>
 
             <div className={estilo.cadastrarMatriculaBtn} style={{ marginTop: '20px', textAlign: 'center' }}>

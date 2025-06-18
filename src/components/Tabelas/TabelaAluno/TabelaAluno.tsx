@@ -5,9 +5,10 @@ import { Column } from 'primereact/column';
 import { Button } from 'primereact/button';
 import FormAluno from '../../Formularios/FormAluno/FormAlunos';
 import estilo from './TabelaAluno.module.css';
+import AlunoDTO from '../../../interfaces/AlunoInterface';
 
 function TabelaAluno() {
-    const [alunos, setAlunos] = useState([]);
+    const [alunos, setAlunos] = useState<AlunoDTO[]>([]);
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
     const paginatorLeft = <Button type="button" icon="pi pi-refresh" text />;
@@ -24,7 +25,7 @@ function TabelaAluno() {
                             e.dataNascimento = new Date(e.dataNascimento).toLocaleDateString('pt-BR');
                         }
                     });
-                    setAlunos(alunos);
+                    setAlunos(aluno);
                 } else {
                     setAlunos([]);
                 }
@@ -33,28 +34,19 @@ function TabelaAluno() {
             }
         };
         fetchAlunos();
-    }, []);
+    }, [alunos]);
 
     return (
         <div className={estilo.card}>
-            <DataTable
-                value={alunos}
-                paginator
-                rows={5}
-                rowsPerPageOptions={[5, 10, 25, 50]}
-                tableStyle={{ minWidth: '50rem' }}
+            <DataTable value={alunos} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '50rem' }}
                 paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
-                currentPageReportTemplate="{first} a {last} de {totalRecords}"
-                paginatorLeft={paginatorLeft}
-                paginatorRight={paginatorRight}
-                className={estilo['p-datatable']}
-            >
-                <Column field="nome" header="Nome" style={{ width: '16%' }} />
-                <Column field="sobrenome" header="Sobrenome" style={{ width: '16%' }} />
-                <Column field="cpf" header="CPF" style={{ width: '16%' }} />
-                <Column field="dataNascimento" header="Data Nascimento" style={{ width: '16%' }} />
-                <Column field="email" header="E-mail" style={{ width: '18%' }} />
-                <Column field="telefone" header="Telefone" style={{ width: '18%' }} />
+                currentPageReportTemplate="{first} to {last} of {totalRecords}" paginatorLeft={paginatorLeft} paginatorRight={paginatorRight}>
+                <Column field="nomeAluno" header="Nome" style={{ width: '20%' }}></Column>
+                <Column field="sobrenomeAluno" header="Sobrenome" style={{ width: '20%' }}></Column>
+                <Column field="emailAluno" header="E-mail" style={{ width: '25%' }}></Column>
+                <Column field="dataNascimento" header="Data Nascimeto" style={{ width: '20%' }}></Column>
+                <Column field="celularAluno" header="Celular" style={{ width: '35%' }}></Column>
+
             </DataTable>
 
             <div className={estilo.cadastrarAlunoBtn}>

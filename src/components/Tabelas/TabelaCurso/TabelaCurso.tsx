@@ -5,9 +5,10 @@ import { Column } from 'primereact/column';
 import { Button } from 'primereact/button';
 import FormCurso from '../../Formularios/FromCurso/FormCurso'; // ajuste caminho se necessário
 import estilo from './TabelaCurso.module.css';
+import CursoDTO from '../../../interfaces/CursoInterface';
 
 function TabelaCurso() {
-    const [cursos, setCursos] = useState([]);
+    const [cursos, setCursos] = useState<CursoDTO[]>([]);
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
     const paginatorLeft = <Button type="button" icon="pi pi-refresh" text />;
@@ -16,14 +17,24 @@ function TabelaCurso() {
     useEffect(() => {
         const fetchCursos = async () => {
             try {
-                const lista = await CursoRequests.listarCursos();
-                setCursos(cursos);
+                const curso = await CursoRequests.listarCursos();
+
+                if (curso && Array.isArray(curso)) {
+                    curso.forEach((e: any) => {
+                        if (e.tipoCurso) {
+                            e.tipoCurso = new String(e.tipoCurso);
+                        }
+                    });
+                    setCursos(curso);
+                } else {
+                    setCursos([]);
+                }
             } catch (error) {
-                console.error(`Erro ao buscar cursos: ${error}`);
+                console.error(`Erro ao chamar a API: ${error}`);
             }
         };
         fetchCursos();
-    }, []);
+    }, [cursos]);
 
     return (
         <div className={estilo.card}>
@@ -39,10 +50,10 @@ function TabelaCurso() {
                 paginatorRight={paginatorRight}
                 className={estilo['p-datatable']}
             >
-                <Column field="nome" header="Nome" style={{ width: '25%' }} />
-                <Column field="tipo" header="Tipo" style={{ width: '25%' }} />
-                <Column field="duracao" header="Duração" style={{ width: '25%' }} />
-                <Column field="turno" header="Turno" style={{ width: '25%' }} />
+                <Column field="nomeCurso" header="Nome" style={{ width: '35%' }} />
+                <Column field="tipoCurso" header="Tipo" style={{ width: '35%' }} />
+                <Column field="duracaoCurso" header="Duração" style={{ width: '35%' }} />
+                <Column field="turnoCurso" header="Turno" style={{ width: '25%' }} />
             </DataTable>
 
             <div className={estilo.cadastrarCursoBtn} style={{ marginTop: '20px', textAlign: 'center' }}>

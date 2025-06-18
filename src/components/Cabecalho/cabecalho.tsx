@@ -8,7 +8,6 @@ function Cabecalho() {
             <a href={APP_ROUTES.ROUTE_TABALUNO}>Alunos</a>
             <a href={APP_ROUTES.ROUTE_TABCURSO}>Cursos</a>
             <a href={APP_ROUTES.ROUTE_TABMATRICULA}>Matrículas</a>
-            <a href={APP_ROUTES.ROUTE_LOGIN}>Login</a>
         </header>
     );
 }
